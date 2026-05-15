@@ -17,7 +17,9 @@ import SemanticVersion
 struct ContentView: View {
     @EnvironmentObject var networkMonitor: NetworkMonitor
     
+    #if !DEBUG
     @ObservedObject private var updateController: SparkleUpdateController = .shared
+    #endif
     @Bindable private var operationManager: GameOperationManager = .shared
 
     @State private var appVersion: String = .init()
@@ -98,8 +100,7 @@ struct ContentView: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .padding(.bottom)
-#endif // DEBUG
-
+#else
                 switch updateController.state {
                 case .updateAvailable:
                     updateBlock("Update Available", buttonText: "Show More") {
@@ -112,6 +113,7 @@ struct ContentView: View {
                 default:
                     EmptyView()
                 }
+#endif
             }, detail: {
                 HomeView()
             }

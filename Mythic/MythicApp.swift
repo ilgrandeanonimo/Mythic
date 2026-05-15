@@ -42,7 +42,9 @@ struct MythicApp: App {
                         }
                 }
             }
+            #if !DEBUG
             .modifier(SparkleUpdater())
+            #endif
             .frame(minWidth: 850, minHeight: 400)
         }
         .handlesExternalEvents(matching: ["open"])
